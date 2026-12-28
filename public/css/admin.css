@@ -1,0 +1,15 @@
+@import url("brand.css");
+* { box-sizing: border-box; }
+body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; color: #1b2733; background: #f4f6f8; display: flex; min-height: 100vh; }
+.side { background: var(--brand-dark); padding: 1.5rem 1.25rem; width: 14rem; flex: none; } .side a, .side .link { display: block; color: #fff; padding: .4rem 0; text-decoration: none; font: inherit; background: none; border: 0; cursor: pointer; }
+.side a:hover, .side .link:hover { text-decoration: underline; } .side .brand { font-weight: 700; font-size: 1.15rem; margin-bottom: 1rem; }
+main { flex: 1; min-width: 0; padding: 2rem; max-width: 64rem; } h1 { margin-top: 0; }
+a { color: var(--brand); } .card { background: #fff; border: 1px solid #d5dde4; border-radius: 6px; padding: 1.25rem; margin-bottom: 1rem; } .narrow { max-width: 24rem; } .unread { border-color: var(--brand); border-width: 2px; }
+.card form { display: inline; } .pre { white-space: pre-line; overflow-wrap: anywhere; }
+label { display: block; font-weight: 600; margin: 1rem 0 .3rem; } input:not([type=checkbox]), textarea { display: block; width: 100%; font: inherit; padding: .5rem; border: 1px solid #7b8a98; border-radius: 5px; margin-top: .25rem; }
+.hint { color: #52606d; margin: .2rem 0; font-size: .9rem; } .current { display: block; max-width: 14rem; margin: .4rem 0; }
+button, .button { display: inline-block; font: 600 1rem system-ui, sans-serif; background: var(--brand); color: #fff; border: 1px solid var(--brand); border-radius: 5px; padding: .5rem 1rem; cursor: pointer; text-decoration: none; margin-top: .5rem; } .ghost { background: #fff; color: var(--brand); } .danger { color: #9c1c1c; border-color: #9c1c1c; }
+table { width: 100%; border-collapse: collapse; background: #fff; } th, td { text-align: left; padding: .6rem; border-bottom: 1px solid #d5dde4; overflow-wrap: anywhere; } td img { object-fit: cover; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 1rem; } .tiles a { background: #fff; border: 1px solid #d5dde4; border-radius: 6px; padding: 1rem; text-decoration: none; } .tiles b { display: block; font-size: 1.8rem; }
+.error { color: #9c1c1c; font-weight: 600; } .ok { color: #176b3a; font-weight: 600; }
+@media (max-width: 45rem) { body { display: block; } .side { width: auto; } main { padding: 1.25rem; } }

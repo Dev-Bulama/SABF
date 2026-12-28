@@ -1,0 +1,4 @@
+<%- include('../partials/head') %>
+<div class="wrap page"><h1>Gallery</h1>
+<% if (gallery.length) { %><%- include('../partials/gallery') %><% } else if (preview) { %><div class="gallery"><% for (let i = 0; i < 6; i++) { %><figure><%- include('../partials/photo', { src: '', alt: '' }) %></figure><% } %></div><% } else { %><p>Photos are on their way.</p><% } %></div>
+<%- include('../partials/foot') %>

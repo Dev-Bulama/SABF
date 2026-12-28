@@ -1,0 +1,13 @@
+<%- include('head', { heading: 'Messages' }) %>
+<% if (!rows.length) { %><p>Messages sent through the website appear here.</p><% } %>
+<% for (const m of rows) { %>
+<article class="card <%= m.is_read ? '' : 'unread' %>">
+  <p><strong><%= m.name %></strong> · <%= m.kind %> · <%= formatDate(m.created_at) %></p>
+  <p><a href="mailto:<%= m.email %>"><%= m.email %></a> <%= m.phone %></p>
+  <% if (m.subject) { %><p><strong><%= m.subject %></strong></p><% } %>
+  <p class="pre"><%= m.message %></p>
+  <% if (!m.is_read) { %><form method="post" action="/admin/messages/<%= m.id %>/read"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="ghost">Mark as read</button></form><% } %>
+  <form method="post" action="/admin/messages/<%= m.id %>/delete" data-confirm="Delete this message?"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="ghost danger">Delete</button></form>
+</article>
+<% } %>
+<%- include('foot') %>

@@ -1,0 +1,25 @@
+<% const org = site.org_name || 'SAB Foundation'; const nav = [['/about','About'],['/programmes','Programmes'],['/projects','Projects'],['/news','News'],['/gallery','Gallery'],['/contact','Contact']]; const desc = (locals.item && item.summary) || site.intro || site.tagline || org; %>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title ? title + ' | ' + org : org %></title>
+  <meta name="description" content="<%= desc.slice(0, 160) %>">
+  <link rel="canonical" href="<%= siteUrl + path %>">
+  <meta property="og:title" content="<%= title || org %>"><meta property="og:description" content="<%= desc.slice(0, 160) %>">
+  <% const share = (locals.item && item.image) || site.logo; if (share) { %><meta property="og:image" content="<%= siteUrl + share %>"><% } %>
+  <% if (site.logo) { %><link rel="icon" href="<%= site.logo %>"><% } %>
+  <link rel="preload" href="/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><% if (site.logo) { %><img src="<%= site.logo %>" alt="<%= org %>"><% } else { %><%= org %><% } %></a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <% for (const [u, l] of nav) { %><a href="<%= u %>" <%- path === u || path.startsWith(u + '/') ? 'aria-current="page"' : '' %>><%= l %></a><% } %>
+    <a class="btn" href="/donate">Donate</a>
+  </nav>
+</div></header>
+<main id="main">

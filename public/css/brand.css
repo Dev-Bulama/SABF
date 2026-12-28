@@ -1,0 +1,7 @@
+/* Brand colours. PROVISIONAL until the real logo is in hand: change them here only. */
+:root {
+  --brand: #17456b;
+  --brand-dark: #0e2d47;
+  --accent: #f2b632;
+  --tint: #e8eff5;
+}

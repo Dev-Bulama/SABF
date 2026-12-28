@@ -1,0 +1,5 @@
+<%- include('../partials/head') %>
+<div class="wrap page cols"><div><h1>Contact us</h1><p class="intro">Questions, requests for help and media enquiries are all welcome.</p>
+<% for (const [k, h] of [['address', 'Office'], ['phone', 'Phone'], ['email', 'Email']]) if (site[k] || preview) { %><h2><%= h %></h2><% if (!site[k]) { %><%- slot(h) %><% } else if (k === 'email') { %><p><a href="mailto:<%= site.email %>"><%= site.email %></a></p><% } else if (k === 'phone') { %><p><a href="tel:<%= site.phone.replace(/[^+\d]/g, '') %>"><%= site.phone %></a></p><% } else { %><p class="pre"><%= site[k] %></p><% } %><% } %></div>
+<%- include('../partials/form', { heading: 'Send a message', action: '/contact', subject: 'Subject', message: 'Message', button: 'Send message' }) %></div>
+<%- include('../partials/foot') %>

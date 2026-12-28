@@ -1,0 +1,7 @@
+<% if (rows.length) { %><div class="cards"><% for (const r of rows) { %>
+<article><a href="<%= base %>/<%= r.slug %>"><%- include('photo', { src: r.image, alt: '' }) %>
+  <h3><%= r.title %></h3></a>
+  <% const meta = [r.location, formatDate(r.project_date || r.published_on)].filter(Boolean).join(', '); if (meta) { %><p class="meta"><%= meta %></p><% } %>
+  <p><%= r.summary %></p></article><% } %></div>
+<% } else if (preview) { %><div class="cards"><% for (let i = 0; i < 3; i++) { %><article><%- include('photo', { src: '', alt: '' }) %><%- slot(what) %></article><% } %></div>
+<% } else { %><p>We will share more here soon.</p><% } %>

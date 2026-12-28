@@ -1,0 +1,17 @@
+</main>
+<footer><div class="wrap foot">
+  <div><p class="logo"><%= site.org_name || 'SAB Foundation' %></p>
+    <% if (site.address) { %><p class="pre"><%= site.address %></p><% } %>
+    <% if (site.email) { %><p><a href="mailto:<%= site.email %>"><%= site.email %></a></p><% } %>
+    <% if (site.phone) { %><p><a href="tel:<%= site.phone.replace(/[^+\d]/g, '') %>"><%= site.phone %></a></p><% } %>
+    <% if (!site.address || !site.email || !site.phone) { %><%- slot('Address, email and phone') %><% } %>
+  </div>
+  <nav aria-label="Footer"><a href="/about">About</a><a href="/programmes">Programmes</a><a href="/projects">Projects</a><a href="/news">News</a><a href="/get-involved">Volunteer</a><a href="/donate">Donate</a>
+    <% for (const s of ['facebook','instagram','twitter','linkedin','youtube']) if (site[s]) { %><a href="<%= site[s] %>" rel="noopener"><%= { facebook: 'Facebook', instagram: 'Instagram', twitter: 'X', linkedin: 'LinkedIn', youtube: 'YouTube' }[s] %></a><% } %>
+  </nav>
+  <form method="post" action="/subscribe"><label for="sub">Get our news by email</label>
+    <div class="row"><input id="sub" type="email" name="email" autocomplete="email" required><button class="btn">Subscribe</button></div>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></form>
+</div><p class="wrap legal">© <%= year %> <%= site.org_name || 'SAB Foundation' %></p></footer>
+<script src="/js/site.js" defer></script>
+</body></html>

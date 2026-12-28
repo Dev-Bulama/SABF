@@ -1,0 +1,10 @@
+<%- include('head', { heading: 'Dashboard' }) %>
+<div class="tiles">
+  <a href="/admin/messages"><b><%= unread %></b>Unread messages</a>
+  <a href="/admin/subscribers"><b><%= subscribers %></b>Subscribers</a>
+  <% for (const [k, r] of Object.entries(resources)) { %><a href="/admin/<%= k %>"><b><%= counts[k] %></b><%= r.label %></a><% } %>
+</div>
+<h2>Latest messages</h2>
+<% if (!recent.length) { %><p>No messages yet.</p><% } %>
+<% for (const m of recent) { %><p class="card"><strong><%= m.name %></strong> (<%= m.kind %>): <%= m.message.slice(0, 160) %></p><% } %>
+<%- include('foot') %>

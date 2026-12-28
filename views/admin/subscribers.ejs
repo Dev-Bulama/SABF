@@ -1,0 +1,4 @@
+<%- include('head', { heading: 'Subscribers' }) %>
+<table><tr><th>Email</th><th>Joined</th></tr>
+<% for (const r of rows) { %><tr><td><%= r.email %></td><td><%= formatDate(r.created_at) %></td></tr><% } %></table>
+<%- include('foot') %>

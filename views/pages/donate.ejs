@@ -1,0 +1,8 @@
+<%- include('../partials/head') %>
+<div class="wrap page cols"><div><h1>Donate</h1><p class="intro">Give by bank transfer, then tell us so we can thank you and confirm it arrived.</p>
+<h2>Bank transfer</h2>
+<% if (site.bank_name && site.bank_account_name && site.bank_account_number) { %><dl class="bank"><dt>Bank</dt><dd><%= site.bank_name %></dd><dt>Account name</dt><dd><%= site.bank_account_name %></dd><dt>Account number</dt><dd class="num"><%= site.bank_account_number %></dd></dl>
+<% } else { %><%- slot('Bank, account name and account number') || '<p>Send us a message and we will reply with our account details.</p>' %><% } %>
+<h2>Give items</h2><p>To give goods instead of money, describe them in the form and we will arrange it with you.</p></div>
+<%- include('../partials/form', { heading: 'Tell us about your gift', action: '/donate', subject: 'Amount or item', message: 'Message', button: 'Send' }) %></div>
+<%- include('../partials/foot') %>

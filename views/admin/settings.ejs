@@ -1,0 +1,8 @@
+<%- include('head', { heading: 'Site details' }) %>
+<% if (saved) { %><p class="ok" role="status">Saved.</p><% } %>
+<form method="post" class="card">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <% for (const f of fields) { %><%- include('field', { f, value: site[f.name] ?? '' }) %><% } %>
+  <button>Save</button>
+</form>
+<%- include('foot') %>

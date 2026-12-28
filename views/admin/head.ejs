@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex"><title><%= heading %> | Admin</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<% if (admin) { %>
+<nav class="side" aria-label="Admin">
+  <a class="brand" href="/admin"><%= site.org_name || 'SAB Foundation' %></a>
+  <a href="/admin/messages">Messages</a>
+  <% for (const [k, r] of Object.entries(resources)) { %><a href="/admin/<%= k %>"><%= r.label %></a><% } %>
+  <a href="/admin/subscribers">Subscribers</a>
+  <a href="/admin/settings">Site details</a>
+  <a href="/">View website</a>
+  <form method="post" action="/admin/logout"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="link">Log out</button></form>
+</nav>
+<% } %>
+<main>
+<h1><%= heading %></h1>

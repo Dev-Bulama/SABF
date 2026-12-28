@@ -1,0 +1,13 @@
+<section class="formbox" id="form">
+<% if (sent) { %><h2>Thank you</h2><p role="status">Your message has reached us. We will reply by email.</p>
+<% } else { %><h2><%= heading %></h2>
+<% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+<form method="post" action="<%= action %>#form">
+  <label>Your name<input name="name" autocomplete="name" maxlength="190" required value="<%= form.name || '' %>"></label>
+  <label>Email<input type="email" name="email" autocomplete="email" maxlength="190" required value="<%= form.email || '' %>"></label>
+  <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="60" value="<%= form.phone || '' %>"></label>
+  <% if (subject) { %><label><%= subject %><input name="subject" maxlength="190" value="<%= form.subject || '' %>"></label><% } %>
+  <label><%= message %><textarea name="message" rows="5" maxlength="5000" required><%= form.message || '' %></textarea></label>
+  <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="btn"><%= button %></button>
+</form><% } %></section>

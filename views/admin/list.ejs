@@ -1,0 +1,10 @@
+<%- include('head', { heading: resource.label }) %>
+<p><a class="button" href="/admin/<%= key %>/new">Add <%= resource.one %></a></p>
+<table><tr><th>Photo</th><th>Name</th><th>Status</th><th></th></tr>
+<% for (const r of rows) { %><tr>
+  <td><% if (r.image) { %><img src="<%= r.image %>" alt="" width="72" height="48"><% } %></td>
+  <td><a href="/admin/<%= key %>/<%= r.id %>"><%= r.title || r.name || r.caption || 'Untitled' %></a></td>
+  <td><%= r.published ? 'Shown' : 'Hidden' %></td>
+  <td><form method="post" action="/admin/<%= key %>/<%= r.id %>/delete" data-confirm="Delete this <%= resource.one %>?"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="ghost danger">Delete</button></form></td>
+</tr><% } %></table>
+<%- include('foot') %>

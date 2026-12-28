@@ -1,0 +1,7 @@
+<%- include('head', { heading: (action === 'new' ? 'Add ' : 'Edit ') + resource.one }) %>
+<form method="post" action="/admin/<%= key %>/<%= action %>" enctype="multipart/form-data" class="card">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <% for (const f of resource.fields) { %><%- include('field', { f, value: row[f.name] ?? '' }) %><% } %>
+  <button>Save</button> <a href="/admin/<%= key %>">Cancel</a>
+</form>
+<%- include('foot') %>

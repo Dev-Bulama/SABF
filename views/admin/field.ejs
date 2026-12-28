@@ -1,0 +1,8 @@
+<% const t = f.type || 'text'; %>
+<% if (t === 'checkbox') { %><label class="check"><input type="checkbox" name="<%= f.name %>" value="1" <%= value ? 'checked' : '' %>> <%= f.label %></label>
+<% } else { %><label><%= f.label %>
+<% if (t === 'textarea' || t === 'longtext') { %><textarea name="<%= f.name %>" rows="<%= t === 'longtext' ? 14 : 4 %>" <% if (f.max) { %>maxlength="<%= f.max %>"<% } %>><%= value %></textarea>
+<% } else if (t === 'image') { %><% if (value) { %><img src="<%= value %>" alt="Current photo" class="current"><% } %><input type="file" name="image" accept="image/jpeg,image/png,image/webp">
+<% } else { %><input type="<%= t %>" name="<%= f.name %>" value="<%= value %>" <% if (f.max) { %>maxlength="<%= f.max %>"<% } %> <%= f.required ? 'required' : '' %>><% } %>
+</label><% if (t === 'image' && value) { %><label class="check"><input type="checkbox" name="remove_image" value="1"> Remove photo</label><% } %><% } %>
+<% if (f.hint) { %><p class="hint"><%= f.hint %></p><% } %>

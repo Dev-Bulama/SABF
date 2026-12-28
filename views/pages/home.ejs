@@ -1,0 +1,14 @@
+<%- include('../partials/head') %>
+<section class="hero"><div class="wrap">
+  <h1><%= site.tagline || site.org_name %></h1>
+  <div class="lead"><% if (site.intro) { %><p><%= site.intro %></p><% } else { %><%- slot('Tagline and introduction from the old home page') %><% } %>
+  <p class="row"><a class="btn" href="/donate">Donate</a><a class="btn ghost" href="/get-involved">Volunteer with us</a></p></div>
+</div></section>
+<section class="wrap"><header class="sec"><h2>Our programmes</h2><a href="/programmes">See all programmes</a></header>
+<%- include('../partials/cards', { rows: programs.slice(0, 3), base: '/programmes', what: 'Programme name and short summary' }) %></section>
+<% if (site.mission || preview) { %><section class="band"><div class="wrap split"><h2>Our mission</h2><div class="big"><% if (site.mission) { %><p><%= site.mission %></p><% } else { %><%- slot('Mission statement') %><% } %></div></div></section><% } %>
+<% if (projects.length || preview) { %><section class="wrap"><header class="sec"><h2>Recent projects</h2><a href="/projects">See all projects</a></header>
+<%- include('../partials/cards', { rows: projects, base: '/projects', what: 'Project, place, date and what was done' }) %></section><% } %>
+<% if (posts.length) { %><section class="wrap"><header class="sec"><h2>News</h2><a href="/news">See all news</a></header><%- include('../partials/cards', { rows: posts, base: '/news', what: '' }) %></section><% } %>
+<% if (gallery.length) { %><section class="wrap"><header class="sec"><h2>In pictures</h2><a href="/gallery">Open the gallery</a></header><%- include('../partials/gallery') %></section><% } %>
+<%- include('../partials/foot') %>
