@@ -6,6 +6,8 @@ module.exports = [
   { name: 'about', label: 'About us text', type: 'longtext' },
   { name: 'mission', label: 'Mission', type: 'textarea' },
   { name: 'vision', label: 'Vision', type: 'textarea' },
+  { name: 'stats', label: 'Key figures', type: 'textarea', hint: 'One per line, for example: 5,000+ | women empowered' },
+  { name: 'stats_note', label: 'Note under the key figures' },
   { name: 'address', label: 'Address', type: 'textarea' },
   { name: 'email', label: 'Public email' },
   { name: 'phone', label: 'Phone' },

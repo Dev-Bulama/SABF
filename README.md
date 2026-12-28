@@ -4,11 +4,11 @@ Node.js, Express, EJS and MySQL. Public pages, stored contact, volunteer, donati
 
 ## Still needed
 
-The old site is offline, so its content is not in here yet. Nothing has been invented in its place. Outside production, each gap shows as a yellow "To add" box. In production the boxes are hidden.
+The old site is offline, so its own text, logo and photos are not in here yet. The starting content in `db/content.js` comes from published news reports and should be checked by the foundation. Outside production, each gap shows as a yellow "To add" box. In production the boxes are hidden.
 
 - Logo: put it in `public/img/` and set its path in Admin > Site details
 - Colours: `public/css/brand.css` (the current ones are provisional)
-- Text, programmes, projects, team and photos: `/admin`, or `db/content.js` before the first start
+- Mission statement, photos, contact details, social links and donation account: `/admin`
 
 ## Run it locally
 

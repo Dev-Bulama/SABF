@@ -42,6 +42,7 @@ section.wrap { padding-block: 1.5rem 2.5rem; }
 .meta { color: var(--soft); margin-bottom: .4rem; }
 .slot { border: 2px dashed #8a6a10; background: #fff8e3; color: #4d3b07; font-size: 1rem; line-height: 1.4; padding: .7rem .9rem; margin: .75rem 0; }
 .slot b { display: block; }
+.stats { display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; margin: 1.5rem 0 1rem; } .stats div { display: flex; flex-direction: column-reverse; } .stats dd { margin: 0; font: 700 clamp(2.4rem, 5vw, 3.6rem)/1.05 Display, sans-serif; color: var(--brand); }
 .band { background: var(--tint); margin-block: 2rem; }
 .split { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; padding-block: 4rem; } .split h2 { margin: 0; }
 .big { font: 500 clamp(1.4rem, 2.8vw, 2rem)/1.35 Display, sans-serif; }
