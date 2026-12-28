@@ -1,9 +1,9 @@
 /* Brand colours, sampled from the SAB Foundation logo. Change them here only. */
 :root {
-  --brand: #9b2f73;
-  --brand-dark: #4a1237;
-  --accent: #8aa63c;
-  --accent-light: #c6dd86;
+  --brand: #bf3b91;
+  --brand-dark: #5a1743;
+  --accent: #aacf47;
+  --accent-light: #c9e47f;
   --on-accent: #1d0616;
-  --tint: #f7ecf3;
+  --tint: #fbeef6;
 }

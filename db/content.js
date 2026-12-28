@@ -1,5 +1,6 @@
 // Starting content, loaded once into empty tables by db/setup.js.
-// Taken from published reports (Voice of Nigeria, Taraba Truth and Facts, Wikipedia).
+// Taken from published reports (Voice of Nigeria, Taraba Truth and Facts, Wikipedia)
+// and the foundation's Facebook page (description, phone, email, logo, founder's portrait).
 // The foundation should check it before launch. Everything can be edited in /admin.
 const VON_GEMBU = 'https://von.gov.ng/foundation-empowers-women-youths-in-taraba-state/';
 const VON_STEAM = 'https://von.gov.ng/taraba-governor-approves-statewide-steam-programme-expansion/';
@@ -11,9 +12,11 @@ module.exports = {
     tagline: 'Touching Lives',
     hero: 'Touching lives on the Mambilla Plateau',
     mission: 'To touch lives by empowering women, protecting livelihoods, supporting education, promoting health and fostering peace.',
+    email: 'info@sabfoundation.org.ng',
+    phone: '+234 808 881 1112',
     facebook: 'https://www.facebook.com/profile.php?id=61552524381549',
     instagram: 'https://www.instagram.com/sabfoundationng',
-    intro: 'The Sarauniya Aishatu Baju (SAB) Foundation supports women, children and farming families on the Mambilla Plateau and across Taraba State.',
+    intro: 'The SAB Foundation is a non-profit organization dedicated to making a meaningful impact on the lives of individuals and communities.',
     about: `The Sarauniya Aishatu Baju (SAB) Foundation was founded by Dr. Aishatu Abubakar Baju, wife of the Emir of Mambilla, who serves as its president.
 
 Dr. Baju says the foundation has concentrated on five things since it began: empowering women, protecting livelihoods, supporting education, promoting health and fostering peace.
@@ -48,6 +51,6 @@ Much of its work happens in and around Gembu, on the Mambilla Plateau in Sardaun
     { image: '/img/photos/hills.jpg', caption: 'Green hills', sort_order: 6 },
   ],
   team: [
-    { name: 'Dr. Aishatu Abubakar Baju', role: 'Founder and President', sort_order: 1, bio: 'A veterinary doctor and senior officer of the Nigeria Police Force. She trained at Ahmadu Bello University, Zaria, and holds a PhD from the University of Plymouth. In November 2025 she was elected first president of the African Women in Law Enforcement Association.' },
+    { name: 'Dr. Aishatu Abubakar Baju', role: 'Founder and President', image: '/img/photos/founder.jpg', sort_order: 1, bio: 'A veterinary doctor and senior officer of the Nigeria Police Force. She trained at Ahmadu Bello University, Zaria, and holds a PhD from the University of Plymouth. In November 2025 she was elected first president of the African Women in Law Enforcement Association.' },
   ],
 };

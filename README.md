@@ -7,7 +7,7 @@ Node.js, Express, EJS and MySQL. Public pages, stored contact, volunteer, donati
 The starting content in `db/content.js` comes from published news reports, and the foundation should check it. Outside production, remaining gaps show as yellow "To add" boxes. In production they are hidden.
 
 - Photos in `public/img/photos/` are small crops from Instagram. Replace them with the originals in `/admin`.
-- Contact details, donation account, and a photo of the founder: `/admin`
+- Office address and donation account: `/admin`
 - Colours, sampled from the logo: `public/css/brand.css`
 
 ## Chatbot
