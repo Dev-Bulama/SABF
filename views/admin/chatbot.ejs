@@ -1,0 +1,9 @@
+<%- include('head', { heading: 'Chatbot' }) %>
+<% if (saved) { %><p class="ok" role="status">Saved. <%= site.chat_script ? 'The chatbot is now on every public page.' : 'No chatbot is shown.' %></p><% } %>
+<form method="post" class="card">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <label>Chatbot code<textarea name="chat_script" rows="12" maxlength="20000" spellcheck="false"><%= site.chat_script || '' %></textarea></label>
+  <p class="hint">Paste the code your provider gives you (Tawk.to, Crisp, Tidio or similar), including the &lt;script&gt; tags. Clear the box to remove the chatbot. Only paste code from a provider you trust.</p>
+  <button>Save</button>
+</form>
+<%- include('foot') %>

@@ -13,9 +13,12 @@
   <% for (const [k, r] of Object.entries(resources)) { %><a href="/admin/<%= k %>"><%= r.label %></a><% } %>
   <a href="/admin/subscribers">Subscribers</a>
   <a href="/admin/settings">Site details</a>
+  <a href="/admin/chatbot">Chatbot</a>
+  <a href="/admin/password">Change password</a>
   <a href="/">View website</a>
   <form method="post" action="/admin/logout"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="link">Log out</button></form>
 </nav>
 <% } %>
 <main>
+<% if (!admin) { %><img src="/img/logo.svg" alt="SAB Foundation" width="260"><% } %>
 <h1><%= heading %></h1>

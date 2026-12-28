@@ -1,7 +1,9 @@
-/* Brand colours. PROVISIONAL until the real logo is in hand: change them here only. */
+/* Brand colours, sampled from the SAB Foundation logo. Change them here only. */
 :root {
-  --brand: #17456b;
-  --brand-dark: #0e2d47;
-  --accent: #f2b632;
-  --tint: #e8eff5;
+  --brand: #9b2f73;
+  --brand-dark: #4a1237;
+  --accent: #8aa63c;
+  --accent-light: #c6dd86;
+  --on-accent: #1d0616;
+  --tint: #f7ecf3;
 }

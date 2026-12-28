@@ -2,8 +2,7 @@
 <article class="wrap page"><a href="<%= base %>">Back to <%= base.slice(1) %></a>
 <h1><%= item.title %></h1>
 <% const meta = [item.location, formatDate(item.project_date || item.published_on)].filter(Boolean).join(', '); if (meta) { %><p class="meta"><%= meta %></p><% } %>
-<% if (item.image || preview) { %><div class="cover"><%- include('../partials/photo', { src: item.image, alt: item.title }) %></div><% } %>
-<div class="prose"><p class="intro"><%= item.summary %></p><%- richText(item.body) %>
-<% if (item.source_url) { %><p><a href="<%= item.source_url %>" rel="noopener">Read the original story</a></p><% } %></div>
+<div class="<%= item.image ? 'story' : '' %>"><div class="prose"><p class="intro"><%= item.summary %></p><%- richText(item.body) %>
+<% if (item.source_url) { %><p><a href="<%= item.source_url %>" rel="noopener">Read the original story</a></p><% } %></div><% if (item.image) { %><img src="<%= item.image %>" alt=""><% } %></div>
 <% if (others.length) { %><h2>More <%= base.slice(1) %></h2><%- include('../partials/cards', { rows: others, base, what: '' }) %><% } %></article>
 <%- include('../partials/foot') %>

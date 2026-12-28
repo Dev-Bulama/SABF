@@ -2,13 +2,17 @@
 
 Node.js, Express, EJS and MySQL. Public pages, stored contact, volunteer, donation and newsletter forms, and an admin at `/admin` for editing everything.
 
-## Still needed
+## Before launch
 
-The old site is offline, so its own text, logo and photos are not in here yet. The starting content in `db/content.js` comes from published news reports and should be checked by the foundation. Outside production, each gap shows as a yellow "To add" box. In production the boxes are hidden.
+The starting content in `db/content.js` comes from published news reports, and the foundation should check it. Outside production, remaining gaps show as yellow "To add" boxes. In production they are hidden.
 
-- Logo: put it in `public/img/` and set its path in Admin > Site details
-- Colours: `public/css/brand.css` (the current ones are provisional)
-- Mission statement, photos, contact details, social links and donation account: `/admin`
+- Photos in `public/img/photos/` are small crops from Instagram. Replace them with the originals in `/admin`.
+- Contact details, donation account, and a photo of the founder: `/admin`
+- Colours, sampled from the logo: `public/css/brand.css`
+
+## Chatbot
+
+Admin > Chatbot. Paste the embed code from a provider such as Tawk.to or Crisp. It appears on every public page and never in the admin. Clear the box to remove it. The code runs with full access to the site, so only paste code from a provider you trust.
 
 ## Run it locally
 
@@ -26,6 +30,6 @@ This needs a plan that supports Node.js web apps.
 1. Databases > MySQL Databases: create a database and user.
 2. Add a Node.js web app from this GitHub repository. Start file `server.js`, Node 20 or later.
 3. Add the variables from `.env.example` as environment variables. Set `UPLOAD_DIR` to a folder outside the app.
-4. Deploy, log in at `/admin`, then remove `ADMIN_PASSWORD` from the variables.
+4. Deploy, log in at `/admin`, change your password there, then remove `ADMIN_PASSWORD` from the variables.
 
 `screenshots/` holds a picture of every page.

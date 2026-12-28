@@ -1,6 +1,6 @@
 </main>
 <footer><div class="wrap foot">
-  <div><p class="logo"><%= site.org_name || 'SAB Foundation' %></p>
+  <div><% if (site.logo === '/img/logo.svg') { %><img class="footlogo" src="/img/logo-white.svg" alt="<%= site.org_name %>" width="546" height="278"><% } else { %><p class="logo"><%= site.org_name || 'SAB Foundation' %></p><% } %>
     <% if (site.address) { %><p class="pre"><%= site.address %></p><% } %>
     <% if (site.email) { %><p><a href="mailto:<%= site.email %>"><%= site.email %></a></p><% } %>
     <% if (site.phone) { %><p><a href="tel:<%= site.phone.replace(/[^+\d]/g, '') %>"><%= site.phone %></a></p><% } %>
@@ -13,5 +13,6 @@
     <div class="row"><input id="sub" type="email" name="email" autocomplete="email" required><button class="btn">Subscribe</button></div>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></form>
 </div><p class="wrap legal">© <%= year %> <%= site.org_name || 'SAB Foundation' %></p></footer>
-<script src="/js/site.js" defer></script>
+<script nonce="<%= nonce %>" src="/js/site.js" defer></script>
+<% if (site.chat_script) { %><%- site.chat_script.replace(/<script\b(?![^>]*\bnonce=)/gi, `<script nonce="${nonce}"`) %><% } %>
 </body></html>

@@ -2,6 +2,7 @@ module.exports = [
   { name: 'logo', label: 'Logo file path', hint: 'For example /img/logo.png' },
   { name: 'org_name', label: 'Organisation name' },
   { name: 'tagline', label: 'Tagline' },
+  { name: 'hero', label: 'Home page headline' },
   { name: 'intro', label: 'Introduction', type: 'textarea' },
   { name: 'about', label: 'About us text', type: 'longtext' },
   { name: 'mission', label: 'Mission', type: 'textarea' },

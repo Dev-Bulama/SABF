@@ -1,8 +1,9 @@
 <%- include('../partials/head') %>
 <section class="hero"><div class="wrap">
-  <h1><%= site.tagline || site.org_name %></h1>
+  <div><h1><%= site.hero || site.tagline || site.org_name %></h1>
   <div class="lead"><% if (site.intro) { %><p><%= site.intro %></p><% } else { %><%- slot('Tagline and introduction from the old home page') %><% } %>
-  <p class="row"><a class="btn" href="/donate">Donate</a><a class="btn ghost" href="/get-involved">Volunteer with us</a></p></div>
+  <p class="row"><a class="btn" href="/donate">Donate</a><a class="btn ghost" href="/get-involved">Volunteer with us</a></p></div></div>
+  <% const hero = gallery.filter((g) => g.image).slice(0, 3); if (hero.length === 3) { %><div class="collage"><% for (const g of hero) { %><img src="<%= g.image %>" alt="<%= g.caption %>"><% } %></div><% } %>
 </div></section>
 <% const stats = (site.stats || '').split('\n').map((l) => l.split('|').map((x) => x.trim())).filter((l) => l.length === 2 && l[0]); if (stats.length) { %><section class="wrap"><dl class="stats"><% for (const [n, l] of stats) { %><div><dt><%= l %></dt><dd><%= n %></dd></div><% } %></dl><% if (site.stats_note) { %><p class="meta"><%= site.stats_note %></p><% } %></section><% } %>
 <section class="wrap"><header class="sec"><h2>Our programmes</h2><a href="/programmes">See all programmes</a></header>

@@ -93,6 +93,28 @@ router.post('/settings', csrf, wrap(async (req, res) => {
   res.redirect('/admin/settings?saved');
 }));
 
+router.get('/chatbot', (req, res) => res.render('admin/chatbot', { saved: 'saved' in req.query }));
+router.post('/chatbot', csrf, wrap(async (req, res) => {
+  const code = String(req.body.chat_script || '').trim();
+  if (code && !/<script\b/i.test(code)) throw bad('Paste the full code from your chatbot provider, including the <script> tags.');
+  if (code.length > 20000) throw bad('That code is too long.');
+  await db.query("INSERT INTO settings (name, value) VALUES ('chat_script', ?) ON DUPLICATE KEY UPDATE value = VALUES(value)", [code]);
+  res.redirect('/admin/chatbot?saved');
+}));
+
+router.get('/password', (req, res) => res.render('admin/password', { error: null, saved: 'saved' in req.query }));
+router.post('/password', csrf, wrap(async (req, res) => {
+  const { current = '', password = '', repeat = '' } = req.body;
+  const [[user]] = await db.query('SELECT password_hash FROM admins WHERE id = ?', [req.session.admin.id]);
+  let error = null;
+  if (!user || !(await bcrypt.compare(String(current), user.password_hash))) error = 'Your current password is incorrect.';
+  else if (String(password).length < 10) error = 'Use at least 10 characters for the new password.';
+  else if (password !== repeat) error = 'The two new passwords do not match.';
+  if (error) return res.status(422).render('admin/password', { error, saved: false });
+  await db.query('UPDATE admins SET password_hash = ? WHERE id = ?', [await bcrypt.hash(String(password), 12), req.session.admin.id]);
+  res.redirect('/admin/password?saved');
+}));
+
 router.param('resource', (req, res, next, key) => {
   if (!Object.hasOwn(resources, key)) return next('router');
   req.resource = resources[key];

@@ -1,1 +1,1 @@
-<% if (src) { %><img src="<%= src %>" alt="<%= alt %>" loading="lazy"><% } else if (preview) { %><div class="nophoto" aria-hidden="true">Photo to add</div><% } %>
+<% if (src) { %><img src="<%= src %>" alt="<%= alt %>" loading="lazy"><% } else { %><div class="nophoto" aria-hidden="true"><img src="/img/icon.svg" alt=""></div><% } %>
