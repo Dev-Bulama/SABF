@@ -21,7 +21,7 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, '..', 'views'));
 app.disable('x-powered-by');
 
-app.use(helmet({ contentSecurityPolicy: false })); // set below, once settings are known
+app.use(helmet({ contentSecurityPolicy: false, strictTransportSecurity: { includeSubDomains: false } })); // set below, once settings are known
 app.use(compression());
 app.use(express.static(path.join(__dirname, '..', 'public'), { maxAge: production ? '7d' : 0 }));
 app.use('/uploads', express.static(uploads.dir, { maxAge: production ? '7d' : 0 }));
@@ -67,7 +67,8 @@ app.use((req, res, next) => {
     // Browsers also apply this to the page a form redirects to.
     'form-action': ["'self'", 'https://checkout.paystack.com', 'https://checkout.stripe.com', 'https://www.paypal.com', 'https://www.sandbox.paypal.com'],
     'media-src': ["'self'", ...more],
-    'upgrade-insecure-requests': production ? [] : null,
+    // Only on https pages: before the SSL certificate is ready this would block all styles and images.
+    'upgrade-insecure-requests': production && req.secure ? [] : null,
   } })(req, res, next);
 });
 
