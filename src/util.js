@@ -20,7 +20,9 @@ function formatDate(d) {
   return new Date(`${String(d).slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
 
+const money = (minor, currency) => `${{ NGN: '₦', USD: '$', GBP: '£', EUR: '€' }[currency] || `${currency} `}${(Number(minor) / 100).toLocaleString('en-GB', { minimumFractionDigits: Number(minor) % 100 ? 2 : 0, maximumFractionDigits: 2 })}`;
+
 const isEmail = (s) => s.length <= 190 && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(s);
 const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 
-module.exports = { esc, richText, slugify, formatDate, isEmail, wrap };
+module.exports = { esc, richText, slugify, formatDate, money, isEmail, wrap };

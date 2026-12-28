@@ -1,0 +1,19 @@
+<%- include('head', { heading: 'Payment settings' }) %>
+<p>Turn on the options you want donors to see. Card and online payments are confirmed automatically.</p>
+<% for (const [name, p] of Object.entries(PROVIDERS)) { const c = config[name]; %>
+<form method="post" action="/admin/payments/<%= name %>" class="card" id="<%= name %>">
+  <h2><%= p.label %></h2>
+  <% if (saved === name) { %><p class="ok" role="status">Saved.</p><% } %>
+  <p><% if (c.enabled) { %><span class="status paid">On</span><%= c.test ? ' in test mode' : '' %><% } else if (c.wanted) { %><span class="status review">Details missing</span><% } else { %><span class="status">Off</span><% } %></p>
+  <% if (c.unreadable) { %><p class="error">The saved details can no longer be read because SESSION_SECRET changed. Please enter them again.</p><% } %>
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <% for (const f of p.fields) { %>
+  <% if (f.secret) { %><label><%= f.label %><input type="password" name="<%= f.name %>" autocomplete="off" placeholder="<%= c[f.name] ? 'Saved, ends in ' + c[f.name].slice(-4) + '. Leave empty to keep it.' : '' %>"></label><% if (f.hint) { %><p class="hint"><%= f.hint %></p><% } %><% if (c[f.name]) { %><label class="check"><input type="checkbox" name="forget" value="1"> Remove the saved key</label><% } %>
+  <% } else { %><%- include('field', { f, value: c[f.name] || '' }) %><% } %><% } %>
+  <fieldset><legend>Currencies</legend><% for (const cur of Object.keys(CURRENCIES)) { %><label class="check"><input type="checkbox" name="currencies" value="<%= cur %>" <%= c.currencies.includes(cur) ? 'checked' : '' %>> <%= cur %></label><% } %></fieldset>
+  <% if (name === 'paystack') { %><p class="hint">Also gives donors a bank transfer option that Paystack confirms automatically.</p><% } %>
+  <% if (name === 'transfer') { %><p class="hint">Donors see these details with a reference number and can upload a receipt. You confirm each one under Donations.</p><% } else { %><p class="hint">Webhook address to paste in your <%= p.label %> dashboard: <code><%= base %>/webhooks/<%= name %></code></p><% } %>
+  <label class="check"><input type="checkbox" name="enabled" value="1" <%= c.wanted ? 'checked' : '' %>> Show to donors</label>
+  <button>Save <%= p.label %></button>
+</form><% } %>
+<%- include('foot') %>

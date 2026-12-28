@@ -13,3 +13,12 @@ table { width: 100%; border-collapse: collapse; background: #fff; } th, td { tex
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 1rem; } .tiles a { background: #fff; border: 1px solid #d5dde4; border-radius: 6px; padding: 1rem; text-decoration: none; } .tiles b { display: block; font-size: 1.8rem; }
 .error { color: #9c1c1c; font-weight: 600; } .ok { color: #176b3a; font-weight: 600; }
 @media (max-width: 45rem) { body { display: block; } .side { width: auto; } main { padding: 1.25rem; } }
+.tiles div { background: #fff; border: 1px solid #d5dde4; border-radius: 6px; padding: 1rem; } .tiles { margin-bottom: 1.5rem; }
+select { display: block; font: inherit; padding: .5rem; border: 1px solid #7b8a98; border-radius: 5px; background: #fff; margin-top: .25rem; }
+.filters { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; margin-bottom: 1rem; } .filters label { margin: 0; }
+.scroll { overflow-x: auto; } .inline { display: inline-block; margin-right: .5rem; }
+dl { display: grid; grid-template-columns: 9rem 1fr; gap: .4rem 1rem; margin: 0; } dt { color: #52606d; } dd { margin: 0; overflow-wrap: anywhere; }
+.status { display: inline-block; border-radius: 4px; padding: .1rem .5rem; background: #e6eaee; } .status.paid { background: #d8f0dd; color: #14532d; } .status.review { background: #fff0c2; color: #5a4300; } .status.failed { background: #fbdcdc; color: #7f1d1d; }
+fieldset { border: 0; padding: 0; margin: 1rem 0; } legend { font-weight: 600; } fieldset .check { display: inline-block; margin: 0 1rem 0 0; font-weight: 400; }
+code { overflow-wrap: anywhere; } .side { min-height: 100vh; } .card h2 { margin-top: 0; }
+@media (max-width: 45rem) { .side { min-height: 0; } dl { grid-template-columns: 1fr; } dd { margin-bottom: .6rem; } }

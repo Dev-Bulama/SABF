@@ -1,0 +1,11 @@
+<%- include('head', { heading: d.reference }) %>
+<p><a href="/admin/donations">All donations</a></p>
+<div class="card"><dl>
+<% for (const [k, v] of [['Status', STATUS[d.status]], ['Amount', money(d.amount, d.currency) + (d.test_mode ? ' (test, no real money)' : '')], ['Donor', d.name], ['Email', d.email], ['Phone', d.phone], ['Method', METHOD[d.method]], ['For', d.purpose || 'Where it is needed most'], ['Message', d.message], ['Started', d.created_at], ['Received', d.paid_at], ['Confirmed by', d.confirmed_by], ['Provider receipt', d.receipt_ref], ['Note', d.note]]) if (v) { %><dt><%= k %></dt><dd><%= v %></dd><% } %></dl>
+<% if (d.proof) { %><p><a href="/admin/donations/<%= d.id %>/proof" target="_blank" rel="noopener">Open the donor’s receipt</a></p><% } %></div>
+<% if (d.status !== 'paid') { %>
+<% if (online) { %><form method="post" action="/admin/donations/<%= d.id %>/recheck" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>"><button>Check with <%= METHOD[d.method].split(' ')[0] %> again</button></form><% } %>
+<form method="post" action="/admin/donations/<%= d.id %>/received" class="inline" data-confirm="Have you seen <%= money(d.amount, d.currency) %> in the account? The donor will be thanked by email."><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="<%= online ? 'ghost' : '' %>">Mark as received</button></form>
+<form method="post" action="/admin/donations/<%= d.id %>/failed" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="ghost danger">Mark as not received</button></form>
+<% if (!online) { %><p class="hint">Check your bank account for this amount before you confirm. A receipt alone does not prove the money arrived.</p><% } %><% } %>
+<%- include('foot') %>

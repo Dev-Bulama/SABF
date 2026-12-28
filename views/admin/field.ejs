@@ -1,8 +1,9 @@
-<% const t = f.type || 'text'; %>
+<% const t = f.type || 'text'; const file = t === 'image' || t === 'video'; %>
 <% if (t === 'checkbox') { %><label class="check"><input type="checkbox" name="<%= f.name %>" value="1" <%= value ? 'checked' : '' %>> <%= f.label %></label>
 <% } else { %><label><%= f.label %>
 <% if (t === 'textarea' || t === 'longtext') { %><textarea name="<%= f.name %>" rows="<%= t === 'longtext' ? 14 : 4 %>" <% if (f.max) { %>maxlength="<%= f.max %>"<% } %>><%= value %></textarea>
 <% } else if (t === 'image') { %><% if (value) { %><img src="<%= value %>" alt="Current photo" class="current"><% } %><input type="file" name="image" accept="image/jpeg,image/png,image/webp">
-<% } else { %><input type="<%= t %>" name="<%= f.name %>" value="<%= value %>" <% if (f.max) { %>maxlength="<%= f.max %>"<% } %> <%= f.required ? 'required' : '' %>><% } %>
-</label><% if (t === 'image' && value) { %><label class="check"><input type="checkbox" name="remove_image" value="1"> Remove photo</label><% } %><% } %>
+<% } else if (t === 'video') { %><% if (value) { %><video src="<%= value %>" class="current" controls preload="metadata"></video><% } %><input type="file" name="video" accept="video/mp4,video/webm">
+<% } else { %><input type="<%= ['number', 'date', 'url'].includes(t) ? t : 'text' %>" name="<%= f.name %>" value="<%= value %>" <% if (f.max) { %>maxlength="<%= f.max %>"<% } %> <%= f.required ? 'required' : '' %>><% } %>
+</label><% if (file && value) { %><label class="check"><input type="checkbox" name="remove_<%= t %>" value="1"> Remove <%= t === 'image' ? 'photo' : 'video' %></label><% } %><% } %>
 <% if (f.hint) { %><p class="hint"><%= f.hint %></p><% } %>

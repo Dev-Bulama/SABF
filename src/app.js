@@ -4,9 +4,13 @@ const express = require('express');
 const session = require('express-session');
 const MySQLStore = require('express-mysql-session')(session);
 const helmet = require('helmet');
+const { rateLimit } = require('express-rate-limit');
 const compression = require('compression');
 const db = require('./db');
-const { esc, richText, formatDate, wrap } = require('./util');
+const embedUrl = require('./video');
+const uploads = require('./uploads');
+const { handleWebhook } = require('./payments');
+const { esc, richText, formatDate, money, wrap } = require('./util');
 
 const production = process.env.NODE_ENV === 'production';
 if (!process.env.SESSION_SECRET && production) throw new Error('SESSION_SECRET is not set');
@@ -20,7 +24,9 @@ app.disable('x-powered-by');
 app.use(helmet({ contentSecurityPolicy: false })); // set below, once settings are known
 app.use(compression());
 app.use(express.static(path.join(__dirname, '..', 'public'), { maxAge: production ? '7d' : 0 }));
-app.use('/uploads', express.static(require('./uploads'), { maxAge: production ? '7d' : 0 }));
+app.use('/uploads', express.static(uploads.dir, { maxAge: production ? '7d' : 0 }));
+app.post('/webhooks/:provider(paystack|stripe|paypal)', rateLimit({ windowMs: 60 * 1000, limit: 120 }), express.json({ limit: '300kb' }),
+  wrap(async (req, res) => { await handleWebhook(req.params.provider, req.body); res.sendStatus(200); }));
 app.use(express.urlencoded({ extended: false, limit: '300kb' }));
 app.use(session({
   name: 'sabf.sid',
@@ -39,6 +45,8 @@ app.use(wrap(async (req, res, next) => {
   res.locals.siteUrl = (process.env.SITE_URL || '').replace(/\/$/, '');
   res.locals.richText = richText;
   res.locals.formatDate = formatDate;
+  res.locals.embedUrl = embedUrl;
+  res.locals.money = money;
   // Marks content that is still missing. Visitors on the live site never see these.
   res.locals.slot = (text) => (production ? '' : `<p class="slot"><b>To add</b> ${esc(text)}</p>`);
   res.locals.preview = !production;
@@ -55,7 +63,9 @@ app.use((req, res, next) => {
     'script-src': [`'nonce-${res.locals.nonce}'`, "'strict-dynamic'"],
     'img-src': ["'self'", 'data:', 'blob:', ...more],
     'connect-src': ["'self'", ...more, ...(chat ? ['wss:'] : [])],
-    'frame-src': ["'self'", ...more],
+    'frame-src': ["'self'", 'https://www.youtube-nocookie.com', 'https://player.vimeo.com', 'https://www.instagram.com', 'https://www.facebook.com', ...more],
+    // Browsers also apply this to the page a form redirects to.
+    'form-action': ["'self'", 'https://checkout.paystack.com', 'https://checkout.stripe.com', 'https://www.paypal.com', 'https://www.sandbox.paypal.com'],
     'media-src': ["'self'", ...more],
     'upgrade-insecure-requests': production ? [] : null,
   } })(req, res, next);
@@ -70,7 +80,7 @@ app.use((err, req, res, next) => {
   if (status >= 500) console.error(err);
   if (res.headersSent) return next(err);
   Object.assign(res.locals, { site: {}, nonce: '', siteUrl: '', path: req.path, year: new Date().getFullYear(), preview: false, slot: () => '', richText, formatDate, ...res.locals });
-  const text = status === 413 ? 'That file is too large. Photos can be up to 6 MB.' : status < 500 ? err.message : 'Something went wrong on our side. Please try again shortly.';
+  const text = status === 413 ? 'That file is too large. Photos can be up to 8 MB and videos up to 60 MB.' : status < 500 ? err.message : 'Something went wrong on our side. Please try again shortly.';
   res.status(status).render('pages/error', { title: status < 500 ? 'That did not work' : 'Server error', text }, (e, html) => {
     if (e) { console.error(e); return res.type('text').send(text); }
     res.send(html);

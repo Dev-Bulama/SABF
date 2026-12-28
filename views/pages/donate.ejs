@@ -1,8 +1,24 @@
 <%- include('../partials/head') %>
-<div class="wrap page cols"><div><h1>Donate</h1><p class="intro">Give by bank transfer, then tell us so we can thank you and confirm it arrived.</p>
-<h2>Bank transfer</h2>
-<% if (site.bank_name && site.bank_account_name && site.bank_account_number) { %><dl class="bank"><dt>Bank</dt><dd><%= site.bank_name %></dd><dt>Account name</dt><dd><%= site.bank_account_name %></dd><dt>Account number</dt><dd class="num"><%= site.bank_account_number %></dd></dl>
-<% } else { %><%- slot('Bank, account name and account number') || '<p>Send us a message and we will reply with our account details.</p>' %><% } %>
-<h2>Give items</h2><p>To give goods instead of money, describe them in the form and we will arrange it with you.</p></div>
-<%- include('../partials/form', { heading: 'Tell us about your gift', action: '/donate', subject: 'Amount or item', message: 'Message', button: 'Send' }) %></div>
+<div class="wrap page cols"><div><h1>Donate</h1><p class="intro">Your gift supports women, children and farming families on the Mambilla Plateau.</p>
+<h2>How it works</h2>
+<ol class="steps"><li>Choose an amount and how you want to pay.</li><li>Pay on the provider’s secure page, or by bank transfer.</li><li>You get a reference number and a page where you can follow your donation.</li></ol>
+<h2>Give items</h2><p>To give goods instead of money, <a href="/contact">send us a message</a> describing them.</p></div>
+<section class="formbox" id="form">
+<% if (!methods.length) { %><h2>Donations open soon</h2><p>We are setting up online giving. To donate now, <a href="/contact">contact us</a> and we will send you our account details.</p>
+<% } else { const cur = form.currency || currencies[0]; %>
+<h2>Make a donation</h2>
+<% if (methods.some((m) => m.test)) { %><p class="notice">Test mode is on for some payment options. No real money will move with them.</p><% } %>
+<% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+<form method="post" action="/donate#form" id="give">
+  <div class="two"><label>Amount<input name="amount" inputmode="decimal" maxlength="20" required value="<%= form.amount || '' %>"></label>
+  <label>Currency<select name="currency"><% for (const c of currencies) { %><option value="<%= c %>" <%= c === cur ? 'selected' : '' %>><%= c %> (<%= CURRENCIES[c].symbol %>)</option><% } %></select></label></div>
+  <fieldset><legend>How would you like to pay?</legend><% methods.forEach((m, i) => { %><label class="choice" data-currencies="<%= m.currencies.join(' ') %>"><input type="radio" name="method" value="<%= m.id %>" required <%= form.method === m.id || (!form.method && !i) ? 'checked' : '' %>><span><%= m.label %> <small><%= m.by %>, <%= m.currencies.join(', ') %></small></span></label><% }) %></fieldset>
+  <label>Your name<input name="name" autocomplete="name" maxlength="190" required value="<%= form.name || '' %>"></label>
+  <label>Email<input type="email" name="email" autocomplete="email" maxlength="190" required value="<%= form.email || '' %>"></label>
+  <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="60" value="<%= form.phone || '' %>"></label>
+  <label>Use my gift for<select name="purpose"><option value="">Where it is needed most</option><% for (const p of programs) { %><option <%= form.purpose === p.title ? 'selected' : '' %>><%= p.title %></option><% } %></select></label>
+  <label>Message (optional)<textarea name="message" rows="3" maxlength="1000"><%= form.message || '' %></textarea></label>
+  <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="btn">Continue to payment</button>
+</form><% } %></section></div>
 <%- include('../partials/foot') %>

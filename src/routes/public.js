@@ -2,7 +2,7 @@ const express = require('express');
 const { rateLimit } = require('express-rate-limit');
 const db = require('../db');
 const resources = require('../resources');
-const notify = require('../mailer');
+const { notify } = require('../mailer');
 const { isEmail, wrap } = require('../util');
 
 const router = express.Router();
@@ -14,7 +14,7 @@ const page = (url, view, title, load = async () => ({})) =>
   router.get(url, wrap(async (req, res) => res.render(`pages/${view}`, { title, form: {}, error: null, sent: 'sent' in req.query, ...(await load(req)) })));
 
 page('/', 'home', '', async () => ({
-  programs: await list('programs'), projects: await list('projects', 3), posts: await list('posts', 3), gallery: await list('gallery', 6),
+  slides: await list('slides', 8), programs: await list('programs'), projects: await list('projects', 3), posts: await list('posts', 3), gallery: await list('gallery', 6), team: await list('team', 8),
 }));
 page('/about', 'about', 'About us', async () => ({ team: await list('team') }));
 page('/programmes', 'programs', 'Programmes', async () => ({ programs: await list('programs') }));
@@ -22,7 +22,6 @@ page('/projects', 'projects', 'Projects', async () => ({ projects: await list('p
 page('/news', 'news', 'News', async () => ({ posts: await list('posts') }));
 page('/gallery', 'gallery', 'Gallery', async () => ({ gallery: await list('gallery') }));
 page('/get-involved', 'get-involved', 'Get involved');
-page('/donate', 'donate', 'Donate');
 page('/contact', 'contact', 'Contact us');
 
 const detail = (url, table, view) => router.get(`${url}/:slug`, wrap(async (req, res, next) => {
@@ -34,6 +33,8 @@ const detail = (url, table, view) => router.get(`${url}/:slug`, wrap(async (req,
 detail('/programmes', 'programs', 'detail');
 detail('/projects', 'projects', 'detail');
 detail('/news', 'posts', 'detail');
+
+router.use(require('./donate')({ list }));
 
 const formLimit = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: true, legacyHeaders: false });
 const form = (url, kind, view, title) => router.post(url, formLimit, wrap(async (req, res) => {
@@ -51,7 +52,6 @@ const form = (url, kind, view, title) => router.post(url, formLimit, wrap(async 
 }));
 form('/contact', 'contact', 'contact', 'Contact us');
 form('/get-involved', 'volunteer', 'get-involved', 'Get involved');
-form('/donate', 'donation', 'donate', 'Donate');
 
 router.post('/subscribe', formLimit, wrap(async (req, res) => {
   const email = String(req.body.email || '').trim().toLowerCase();

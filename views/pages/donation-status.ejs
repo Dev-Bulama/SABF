@@ -1,0 +1,14 @@
+<% const say = { paid: ['Thank you', 'We have received your donation.'], review: ['We are checking your donation', 'Our team will confirm it soon.'], failed: ['Payment not completed', 'The payment did not go through.'], abandoned: ['Payment not completed', 'We did not receive this payment.'], pending: online ? ['Confirming your payment', 'This usually takes a few seconds. This page updates by itself.'] : ['Send your transfer', 'Use the details below and put your reference in the transfer description.'] }; let [title2, text] = say[d.status]; if (cancelled) { title2 = 'Payment cancelled'; text = 'You have not been charged.'; } else if (online && d.status === 'pending' && !refresh) { text = 'We have not had confirmation yet. We keep checking, so you can close this page and come back to this address later.'; } %>
+<%- include('../partials/head') %>
+<% if (refresh) { %><meta http-equiv="refresh" content="8;url=/donate/status/<%= d.reference %>?n=<%= refresh %>"><% } %>
+<div class="wrap page narrow"><h1><%= title2 %></h1><p class="intro" role="status"><%= text %></p>
+<dl class="bank"><dt>Reference</dt><dd class="num"><%= d.reference %></dd><dt>Amount</dt><dd><%= money(d.amount, d.currency) %></dd>
+<% if (bank && d.status !== 'paid') { %><dt>Bank</dt><dd><%= bank.bank_name %></dd><dt>Account name</dt><dd><%= bank.account_name %></dd><dt>Account number</dt><dd class="num"><%= bank.account_number %></dd><% if (bank.extra) { %><dt>Other details</dt><dd class="pre"><%= bank.extra %></dd><% } %><% } %></dl>
+<% if (d.test_mode) { %><p class="notice">This was a test payment. No money moved.</p><% } %>
+<% if (bank && ['pending', 'review'].includes(d.status)) { %>
+<h2><%= d.proof ? 'Receipt uploaded' : 'After you have paid' %></h2><p><%= d.proof ? 'You can send a different file if you need to.' : 'Upload your receipt so we can confirm it faster.' %></p>
+<form method="post" action="/donate/status/<%= d.reference %>/proof" enctype="multipart/form-data"><label>Receipt (photo or PDF, up to 5 MB)<input type="file" name="proof" accept="image/jpeg,image/png,image/webp,application/pdf" required></label><button class="btn">Upload receipt</button></form>
+<% } %>
+<% if (cancelled || ['failed', 'abandoned'].includes(d.status)) { %><p><a class="btn" href="/donate">Try again</a></p><% } %>
+<p>Save this page’s address to check your donation later.</p></div>
+<%- include('../partials/foot') %>

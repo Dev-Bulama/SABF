@@ -3,9 +3,22 @@
 const fs = require('fs');
 const path = require('path');
 const bcrypt = require('bcryptjs');
-const db = require('../src/db');
+const pool = require('../src/db');
+const runUpdates = require('../src/updates');
 
 async function setup() {
+  // The host may start several copies at once, so only one sets up at a time.
+  const db = await pool.getConnection();
+  try {
+    await db.query("SELECT GET_LOCK(CONCAT('sabf-setup-', DATABASE()), 60)");
+    await prepare(db);
+  } finally {
+    await db.query("SELECT RELEASE_LOCK(CONCAT('sabf-setup-', DATABASE()))").catch(() => {});
+    db.release();
+  }
+}
+
+async function prepare(db) {
   const schema = fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8');
   for (const sql of schema.split(/;\s*\n/)) if (sql.trim()) await db.query(sql);
 
@@ -23,6 +36,8 @@ async function setup() {
     }
   }
 
+  await runUpdates(db);
+
   const { ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
   const [[{ n }]] = await db.query('SELECT COUNT(*) n FROM admins');
   if (!n && ADMIN_EMAIL && ADMIN_PASSWORD) {
@@ -38,5 +53,5 @@ async function setup() {
 module.exports = setup;
 if (require.main === module) {
   setup().then(() => console.log('Database ready')).catch((e) => { console.error(e.message); process.exitCode = 1; })
-    .finally(() => db.end());
+    .finally(() => pool.end());
 }

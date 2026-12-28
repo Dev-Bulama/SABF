@@ -1,0 +1,9 @@
+<%- include('head', { heading: 'Donations' }) %>
+<% if (totals.length) { %><div class="tiles"><% for (const t of totals) { %><div><b><%= money(t.total, t.currency) %></b><%= t.n %> received in total<br><%= money(t.month, t.currency) %> this month</div><% } %></div><% } %>
+<form class="filters" method="get"><label>Search<input name="q" value="<%= q %>" placeholder="Name, email or reference"></label>
+<label>Status<select name="status"><option value="">All</option><% for (const [k, l] of Object.entries(STATUS)) { %><option value="<%= k %>" <%= k === status ? 'selected' : '' %>><%= l %></option><% } %></select></label><button>Show</button>
+<a href="/admin/donations.csv?status=<%= status %>&q=<%= encodeURIComponent(q) %>">Download as spreadsheet</a></form>
+<% if (!rows.length) { %><p>No donations here yet. Turn on a payment option in <a href="/admin/payments">Payment settings</a>.</p><% } else { %>
+<div class="scroll"><table><tr><th>Donor</th><th>Amount</th><th>Method</th><th>Status</th><th>Date</th></tr>
+<% for (const d of rows) { %><tr><td><a href="/admin/donations/<%= d.id %>"><%= d.name %></a><br><%= d.reference %></td><td><%= money(d.amount, d.currency) %><%= d.test_mode ? ' (test)' : '' %></td><td><%= METHOD[d.method] %></td><td><span class="status <%= d.status %>"><%= STATUS[d.status] %></span></td><td><%= formatDate(d.created_at) %></td></tr><% } %></table></div><% } %>
+<%- include('foot') %>

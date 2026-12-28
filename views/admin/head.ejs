@@ -10,6 +10,8 @@
 <nav class="side" aria-label="Admin">
   <a class="brand" href="/admin"><%= site.org_name || 'SAB Foundation' %></a>
   <a href="/admin/messages">Messages</a>
+  <a href="/admin/donations">Donations</a>
+  <a href="/admin/payments">Payment settings</a>
   <% for (const [k, r] of Object.entries(resources)) { %><a href="/admin/<%= k %>"><%= r.label %></a><% } %>
   <a href="/admin/subscribers">Subscribers</a>
   <a href="/admin/settings">Site details</a>

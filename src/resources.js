@@ -20,5 +20,22 @@ module.exports = {
     label: 'Team', one: 'team member', order: 'sort_order, id',
     fields: [{ name: 'name', label: 'Name', required: true, max: 190 }, { name: 'role', label: 'Role', max: 190 }, { name: 'bio', label: 'Bio', type: 'textarea' }, image, order, published],
   },
-  gallery: { label: 'Gallery', one: 'photo', order: 'sort_order, id', fields: [{ name: 'caption', label: 'Caption', max: 255 }, image, order, published] },
+  gallery: {
+    label: 'Gallery', one: 'photo or video', order: 'sort_order, id',
+    fields: [
+      { name: 'caption', label: 'Caption', max: 255 },
+      { name: 'album', label: 'Album', max: 120, hint: 'Items with the same album name are shown together, for example Education.' },
+      { ...image, hint: 'For a video, this is the picture shown before it plays.' },
+      { name: 'video_url', label: 'Video link', type: 'video-link', max: 500, hint: 'Paste a YouTube, Instagram, Facebook or Vimeo link.' },
+      { name: 'video', label: 'Or upload a video', type: 'video', hint: 'MP4 or WebM, up to 60 MB. A link loads faster for visitors.' },
+      { name: 'credit', label: 'Photo credit', max: 190 }, { name: 'credit_url', label: 'Credit link', type: 'url', max: 500 }, order, published,
+    ],
+  },
+  slides: {
+    label: 'Home slides', one: 'slide', order: 'sort_order, id',
+    fields: [
+      { ...title, label: 'Headline' }, { name: 'text', label: 'Text', type: 'textarea', max: 400 }, { ...image, hint: 'Use a sharp photo at least 1200 pixels wide.' },
+      { name: 'button_label', label: 'Button text', max: 60 }, { name: 'button_link', label: 'Button link', type: 'link', max: 255, hint: 'For example /donate' }, order, published,
+    ],
+  },
 };

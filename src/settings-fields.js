@@ -2,7 +2,6 @@ module.exports = [
   { name: 'logo', label: 'Logo file path', hint: 'For example /img/logo.png' },
   { name: 'org_name', label: 'Organisation name' },
   { name: 'tagline', label: 'Tagline' },
-  { name: 'hero', label: 'Home page headline' },
   { name: 'intro', label: 'Introduction', type: 'textarea' },
   { name: 'about', label: 'About us text', type: 'longtext' },
   { name: 'mission', label: 'Mission', type: 'textarea' },
@@ -17,7 +16,4 @@ module.exports = [
   { name: 'twitter', label: 'X (Twitter) link', type: 'url' },
   { name: 'linkedin', label: 'LinkedIn link', type: 'url' },
   { name: 'youtube', label: 'YouTube link', type: 'url' },
-  { name: 'bank_name', label: 'Donation bank' },
-  { name: 'bank_account_name', label: 'Donation account name' },
-  { name: 'bank_account_number', label: 'Donation account number' },
 ];

@@ -1,0 +1,1 @@
+<div class="cards people"><% for (const t of team) { %><article><%- include('photo', { src: t.image, alt: t.name }) %><h3><%= t.name %></h3><p class="meta"><%= t.role %></p><% if (t.bio && !brief) { %><p><%= t.bio %></p><% } %></article><% } %></div>

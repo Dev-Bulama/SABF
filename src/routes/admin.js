@@ -6,31 +6,27 @@ const bcrypt = require('bcryptjs');
 const multer = require('multer');
 const { rateLimit } = require('express-rate-limit');
 const db = require('../db');
+const uploads = require('../uploads');
+const embedUrl = require('../video');
 const resources = require('../resources');
 const settingFields = require('../settings-fields');
 const { slugify, wrap } = require('../util');
 
 const router = express.Router();
-const UPLOADS = require('../uploads');
 const DUMMY_HASH = bcrypt.hashSync('no-such-account', 12);
-const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 6 * 1024 * 1024, files: 1 } });
+const PHOTO_LIMIT = 8 * 1024 * 1024;
+const upload = multer({ dest: uploads.dir, limits: { fileSize: 60 * 1024 * 1024, files: 2 } }).fields([{ name: 'image', maxCount: 1 }, { name: 'video', maxCount: 1 }]);
 const bad = (message, status = 400) => Object.assign(new Error(message), { status });
 
-// The type is decided from the file's own bytes, never its name or claimed type.
-function imageExt(b) {
-  if (b.length < 12) return null;
-  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'jpg';
-  if (b.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return 'png';
-  if (b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP') return 'webp';
-  return null;
-}
-async function saveImage(file) {
-  const ext = imageExt(file.buffer);
-  if (!ext) throw bad('Please upload a JPG, PNG or WebP photo.');
+async function keepFile(file, kinds, message) {
+  const ext = await uploads.fileTypeOf(file.path);
+  if (!kinds.includes(ext)) throw bad(message);
+  if (kinds.includes('jpg') && file.size > PHOTO_LIMIT) throw bad('Photos can be up to 8 MB.', 413);
   const name = `${crypto.randomUUID()}.${ext}`;
-  await fs.writeFile(path.join(UPLOADS, name), file.buffer);
+  await fs.rename(file.path, path.join(uploads.dir, name));
   return `/uploads/${name}`;
 }
+const uploaded = (req, name) => ((req.files || {})[name] || [])[0];
 
 router.use((req, res, next) => {
   res.set('Cache-Control', 'no-store');
@@ -66,8 +62,9 @@ router.get('/', wrap(async (req, res) => {
   for (const key of Object.keys(resources)) [[{ n: counts[key] }]] = await db.query('SELECT COUNT(*) n FROM ??', [key]);
   const [[{ unread }]] = await db.query('SELECT COUNT(*) unread FROM submissions WHERE is_read = 0');
   const [[{ subscribers }]] = await db.query('SELECT COUNT(*) subscribers FROM subscribers');
+  const [[{ review }]] = await db.query("SELECT COUNT(*) review FROM donations WHERE status = 'review'");
   const [recent] = await db.query('SELECT * FROM submissions ORDER BY created_at DESC, id DESC LIMIT 5');
-  res.render('admin/dashboard', { counts, unread, subscribers, recent });
+  res.render('admin/dashboard', { counts, review, unread, subscribers, recent });
 }));
 
 router.get('/messages', wrap(async (req, res) => {
@@ -115,6 +112,8 @@ router.post('/password', csrf, wrap(async (req, res) => {
   res.redirect('/admin/password?saved');
 }));
 
+router.use(require('./admin-donations')({ csrf, bad }));
+
 router.param('resource', (req, res, next, key) => {
   if (!Object.hasOwn(resources, key)) return next('router');
   req.resource = resources[key];
@@ -125,8 +124,15 @@ async function readForm(req) {
   const out = {};
   for (const f of req.resource.fields) {
     if (f.type === 'image') {
-      if (req.file) out.image = await saveImage(req.file);
+      const file = uploaded(req, 'image');
+      if (file) out.image = await keepFile(file, ['jpg', 'png', 'webp'], 'Please upload a JPG, PNG or WebP photo.');
       else if (req.body.remove_image) out.image = '';
+      continue;
+    }
+    if (f.type === 'video') {
+      const file = uploaded(req, 'video');
+      if (file) out.video = await keepFile(file, ['mp4', 'webm'], 'Please upload an MP4 or WebM video.');
+      else if (req.body.remove_video) out.video = '';
       continue;
     }
     const v = String(req.body[f.name] ?? '').trim();
@@ -138,6 +144,8 @@ async function readForm(req) {
       if (v && !(/^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v)))) throw bad(`${f.label} is not a valid date.`);
       out[f.name] = v || null;
     } else if (f.type === 'url' && v && !/^https?:\/\//i.test(v)) throw bad(`${f.label} must start with https://`);
+    else if (f.type === 'video-link' && v && !embedUrl(v)) throw bad('That video link was not recognised. Paste a YouTube, Instagram, Facebook or Vimeo link to one video.');
+    else if (f.type === 'link' && v && !/^(\/(?!\/)|https?:\/\/)/i.test(v)) throw bad(`${f.label} must start with / or https://`);
     else out[f.name] = v;
   }
   return out;
@@ -156,7 +164,7 @@ router.get('/:resource', wrap(async (req, res) => {
   res.render('admin/list', { rows });
 }));
 router.get('/:resource/new', (req, res) => res.render('admin/form', { row: { published: 1, sort_order: 0 }, action: 'new' }));
-router.post('/:resource/new', upload.single('image'), csrf, wrap(async (req, res) => {
+router.post('/:resource/new', upload, csrf, wrap(async (req, res) => {
   const row = await readForm(req);
   if (req.resource.slug) row.slug = await freeSlug(req.params.resource, row.title);
   await db.query('INSERT INTO ?? SET ?', [req.params.resource, row]);
@@ -168,7 +176,7 @@ router.get('/:resource/:id(\\d+)', wrap(async (req, res) => {
   res.render('admin/form', { row, action: row.id });
 }));
 // The slug stays the same on edit so that shared links keep working.
-router.post('/:resource/:id(\\d+)', upload.single('image'), csrf, wrap(async (req, res) => {
+router.post('/:resource/:id(\\d+)', upload, csrf, wrap(async (req, res) => {
   await db.query('UPDATE ?? SET ? WHERE id = ?', [req.params.resource, await readForm(req), req.params.id]);
   res.redirect(`/admin/${req.params.resource}`);
 }));
@@ -176,5 +184,11 @@ router.post('/:resource/:id(\\d+)/delete', csrf, wrap(async (req, res) => {
   await db.query('DELETE FROM ?? WHERE id = ?', [req.params.resource, req.params.id]);
   res.redirect(`/admin/${req.params.resource}`);
 }));
+
+// Files from a form that was refused are removed again.
+router.use((err, req, res, next) => {
+  const files = Object.values(req.files || {}).flat();
+  Promise.all(files.map((f) => fs.unlink(f.path).catch(() => {}))).finally(() => next(err));
+});
 
 module.exports = router;

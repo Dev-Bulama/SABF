@@ -10,6 +10,16 @@ The starting content in `db/content.js` comes from published news reports, and t
 - Office address and donation account: `/admin`
 - Colours, sampled from the logo: `public/css/brand.css`
 
+## Donations
+
+Admin > Payment settings turns on Paystack, PayPal, Stripe and bank transfer. Keys are stored encrypted with a key made from `SESSION_SECRET`, so keep that value the same or enter the keys again.
+
+Online payments are confirmed by asking the provider directly: when the donor returns, when a webhook arrives, and every five minutes for anything still waiting. Direct transfers to the bank account are confirmed by an admin under Donations. Paystack's own transfer option is confirmed automatically.
+
+## Updates
+
+`src/updates.js` holds one-time changes for databases that already exist. They run on start and leave admin edits alone.
+
 ## Chatbot
 
 Admin > Chatbot. Paste the embed code from a provider such as Tawk.to or Crisp. It appears on every public page and never in the admin. Clear the box to remove it. The code runs with full access to the site, so only paste code from a provider you trust.

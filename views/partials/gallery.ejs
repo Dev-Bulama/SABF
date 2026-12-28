@@ -1,1 +1,5 @@
-<div class="gallery"><% for (const g of gallery) if (g.image) { %><figure><img src="<%= g.image %>" alt="<%= g.caption %>" loading="lazy"><% if (g.caption) { %><figcaption><%= g.caption %></figcaption><% } %></figure><% } %></div>
+<div class="gallery"><% for (const g of gallery) { const embed = g.video_url && embedUrl(g.video_url); if (!g.image && !g.video && !embed) continue; %>
+<figure><% if (g.video) { %><video src="<%= g.video %>" controls preload="<%= g.image ? 'none' : 'metadata' %>" <% if (g.image) { %>poster="<%= g.image %>"<% } %>></video>
+<% } else if (embed) { %><a class="play" href="<%= g.video_url %>" data-embed="<%= embed %>" data-title="<%= g.caption || 'Video' %>"><% if (g.image) { %><img src="<%= g.image %>" alt="" loading="lazy"><% } else { %><span class="nophoto"><img src="/img/icon.svg" alt=""></span><% } %><span class="btn">Play video</span></a>
+<% } else { %><a class="zoom" href="<%= g.image %>"><img src="<%= g.image %>" alt="<%= g.caption || 'Photo' %>" loading="lazy"></a><% } %>
+<% if (g.caption || g.credit) { %><figcaption><%= g.caption %><% if (g.credit) { %> <span class="credit">Photo: <% if (g.credit_url) { %><a href="<%= g.credit_url %>" rel="noopener"><%= g.credit %></a><% } else { %><%= g.credit %><% } %></span><% } %></figcaption><% } %></figure><% } %></div>

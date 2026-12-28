@@ -1,4 +1,7 @@
 <%- include('../partials/head') %>
-<div class="wrap page"><h1>Gallery</h1>
-<% if (gallery.length) { %><%- include('../partials/gallery') %><% } else if (preview) { %><div class="gallery"><% for (let i = 0; i < 6; i++) { %><figure><%- include('../partials/photo', { src: '', alt: '' }) %></figure><% } %></div><% } else { %><p>Photos are on their way.</p><% } %></div>
+<div class="wrap page"><h1>Gallery</h1><p class="intro">Photos and videos from our work and the communities we serve.</p>
+<% const albums = [...new Set(gallery.map((g) => g.album))]; for (const album of albums) { %>
+<% if (album || albums.length > 1) { %><h2><%= album || 'More' %></h2><% } %><%- include('../partials/gallery', { gallery: gallery.filter((g) => g.album === album) }) %><% } %>
+<% if (!gallery.length) { %><p>Photos are on their way.</p><% } %>
+<% if (site.instagram || site.facebook) { %><p class="more">See more on <% if (site.instagram) { %><a href="<%= site.instagram %>" rel="noopener">Instagram</a><% } %><% if (site.instagram && site.facebook) { %> and <% } %><% if (site.facebook) { %><a href="<%= site.facebook %>" rel="noopener">Facebook</a><% } %>.</p><% } %></div>
 <%- include('../partials/foot') %>

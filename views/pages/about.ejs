@@ -2,7 +2,5 @@
 <div class="wrap page"><h1>About us</h1>
 <div class="prose"><% if (site.about) { %><%- richText(site.about) %><% } else { %><%- slot('The foundation\'s story: who started it, when, where and why') %><% } %></div>
 <div class="pair"><% for (const [k, h] of [['mission', 'Mission'], ['vision', 'Vision']]) if (site[k] || preview) { %><section><h2><%= h %></h2><% if (site[k]) { %><p><%= site[k] %></p><% } else { %><%- slot(h + ' statement') %><% } %></section><% } %></div>
-<% if (team.length || preview) { %><h2>Our team</h2><div class="cards people">
-<% for (const t of team) { %><article><%- include('../partials/photo', { src: t.image, alt: t.name }) %><h3><%= t.name %></h3><p class="meta"><%= t.role %></p><p><%= t.bio %></p></article><% } %>
-<% if (!team.length) for (let i = 0; i < 4; i++) { %><article><%- include('../partials/photo', { src: '', alt: '' }) %><%- slot('Name, role and photo') %></article><% } %></div><% } %></div>
+<% if (team.length) { %><h2 id="team">Our team</h2><%- include('../partials/team', { team, brief: false }) %><% } %></div>
 <%- include('../partials/foot') %>

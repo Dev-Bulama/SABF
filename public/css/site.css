@@ -78,3 +78,30 @@ footer { background: var(--brand-dark); color: #fff; margin-top: 3rem; } footer 
   .cards, .cards.people, .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 36rem) { .cards:not(.people) { grid-template-columns: 1fr; } }
+
+/* Home slider */
+.track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; } .track::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; display: grid; align-items: center; }
+.slider .slide > .wrap { grid-template-columns: 1fr 1.05fr; padding-bottom: 1.5rem; }
+.slide img { width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: 50% 25%; border-radius: 6px; display: block; }
+.headline { font-size: clamp(2.3rem, 5vw, 4rem); font-weight: 700; line-height: 1.02; margin: 0 0 1.25rem; }
+.slide .row { margin: 1.5rem 0 0; }
+.slider .controls { display: flex; align-items: center; gap: .25rem; padding: 0 0 1.75rem; } .slider .controls[hidden] { display: none; }
+.controls button { font: 600 1rem Text, sans-serif; color: #fff; background: none; border: 0; cursor: pointer; min-height: 2.75rem; }
+.pause { padding: 0 1rem 0 0; min-width: 4.5rem; text-align: left; text-decoration: underline; text-underline-offset: .2em; }
+.dot { width: 2.25rem; padding: 0; } .dot::before { content: ""; display: block; height: 5px; margin: 0 .2rem; border-radius: 3px; background: #ffffff66; } .dot[aria-current]::before { background: var(--accent); }
+/* Gallery media */
+.gallery video, .gallery iframe { width: 100%; aspect-ratio: 1; border: 0; border-radius: 6px; background: #000; display: block; }
+.play { position: relative; display: block; } .play .btn { position: absolute; left: .75rem; bottom: .75rem; } .play .nophoto img { width: 38%; aspect-ratio: auto; border-radius: 0; }
+.credit { display: block; } .more { margin-top: 2rem; }
+dialog { border: 0; border-radius: 6px; padding: 1rem; max-width: min(94vw, 70rem); } dialog::backdrop { background: #1d0616d9; } dialog img { display: block; max-width: 100%; max-height: 78vh; margin-bottom: 1rem; }
+/* Donations */
+.two { display: grid; grid-template-columns: 1fr 9rem; gap: 1rem; }
+select { display: block; width: 100%; font: inherit; font-weight: 400; color: var(--ink); background: #fff; border: 1px solid #7b8a98; border-radius: 6px; padding: .6rem .5rem; margin-top: .3rem; height: 3.05rem; }
+fieldset { border: 0; padding: 0; margin: 0 0 1rem; } legend { font-weight: 600; padding: 0; margin-bottom: .3rem; }
+.choice { display: flex; gap: .75rem; align-items: flex-start; background: #fff; border: 1px solid #7b8a98; border-radius: 6px; padding: .7rem .9rem; margin-bottom: .5rem; cursor: pointer; } .choice[hidden] { display: none; }
+.choice:has(:checked) { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); } .choice input { width: 1.2rem; height: 1.2rem; margin: .3rem 0 0; accent-color: var(--brand); flex: none; } .choice small { display: block; font-size: 1rem; font-weight: 400; color: var(--soft); }
+.steps { padding-left: 1.3rem; } .steps li { margin-bottom: .4rem; }
+.notice { background: #fff3cf; color: #4d3b07; border-radius: 6px; padding: .7rem .9rem; }
+.narrow { max-width: 44rem; }
+@media (max-width: 56rem) { .slider .slide > .wrap { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; } .slide { align-items: start; } }

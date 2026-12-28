@@ -1,10 +1,18 @@
 <%- include('../partials/head') %>
-<section class="hero"><div class="wrap">
-  <div><h1><%= site.hero || site.tagline || site.org_name %></h1>
-  <div class="lead"><% if (site.intro) { %><p><%= site.intro %></p><% } else { %><%- slot('Tagline and introduction from the old home page') %><% } %>
-  <p class="row"><a class="btn" href="/donate">Donate</a><a class="btn ghost" href="/get-involved">Volunteer with us</a></p></div></div>
-  <% const hero = gallery.filter((g) => g.image).slice(0, 3); if (hero.length === 3) { %><div class="collage"><% for (const g of hero) { %><img src="<%= g.image %>" alt="<%= g.caption %>"><% } %></div><% } %>
-</div></section>
+<% if (slides.length) { %>
+<section class="hero slider" aria-roledescription="carousel" aria-label="Our work">
+  <div class="track" tabindex="0">
+  <% slides.forEach((s, i) => { const H = i ? 'h2' : 'h1'; %>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="<%= i + 1 %> of <%= slides.length %>"><div class="wrap">
+      <div><<%= H %> class="headline"><%= s.title %></<%= H %>><% if (s.text) { %><p class="lead"><%= s.text %></p><% } %>
+      <p class="row"><% if (s.button_label && s.button_link) { %><a class="btn" href="<%= s.button_link %>"><%= s.button_label %></a><% } %><a class="btn ghost" href="/get-involved">Volunteer with us</a></p></div>
+      <% if (s.image) { %><img src="<%= s.image %>" alt="" <%- i ? 'loading="lazy"' : 'fetchpriority="high"' %>><% } %>
+    </div></div>
+  <% }) %>
+  </div>
+  <% if (slides.length > 1) { %><div class="wrap controls" hidden><button type="button" class="pause">Pause</button><% slides.forEach((s, i) => { %><button type="button" class="dot" aria-label="Show slide <%= i + 1 %>"></button><% }) %></div><% } %>
+</section>
+<% } else { %><section class="hero"><div class="wrap"><div><h1><%= site.tagline || site.org_name %></h1><p class="lead"><%= site.intro %></p><p class="row"><a class="btn" href="/donate">Donate</a><a class="btn ghost" href="/get-involved">Volunteer with us</a></p></div></div></section><% } %>
 <% const stats = (site.stats || '').split('\n').map((l) => l.split('|').map((x) => x.trim())).filter((l) => l.length === 2 && l[0]); if (stats.length) { %><section class="wrap"><dl class="stats"><% for (const [n, l] of stats) { %><div><dt><%= l %></dt><dd><%= n %></dd></div><% } %></dl><% if (site.stats_note) { %><p class="meta"><%= site.stats_note %></p><% } %></section><% } %>
 <section class="wrap"><header class="sec"><h2>Our programmes</h2><a href="/programmes">See all programmes</a></header>
 <%- include('../partials/cards', { rows: programs.slice(0, 3), base: '/programmes', what: 'Programme name and short summary' }) %></section>
@@ -13,4 +21,5 @@
 <%- include('../partials/cards', { rows: projects, base: '/projects', what: 'Project, place, date and what was done' }) %></section><% } %>
 <% if (posts.length) { %><section class="wrap"><header class="sec"><h2>News</h2><a href="/news">See all news</a></header><%- include('../partials/cards', { rows: posts, base: '/news', what: '' }) %></section><% } %>
 <% if (gallery.length) { %><section class="wrap"><header class="sec"><h2>In pictures</h2><a href="/gallery">Open the gallery</a></header><%- include('../partials/gallery') %></section><% } %>
+<% if (team.length) { %><section class="wrap"><header class="sec"><h2>Our team</h2><a href="/about#team">Meet the team</a></header><%- include('../partials/team', { team, brief: true }) %></section><% } %>
 <%- include('../partials/foot') %>
