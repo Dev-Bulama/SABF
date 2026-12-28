@@ -22,3 +22,10 @@ dl { display: grid; grid-template-columns: 9rem 1fr; gap: .4rem 1rem; margin: 0;
 fieldset { border: 0; padding: 0; margin: 1rem 0; } legend { font-weight: 600; } fieldset .check { display: inline-block; margin: 0 1rem 0 0; font-weight: 400; }
 code { overflow-wrap: anywhere; } .side { min-height: 100vh; } .card h2 { margin-top: 0; }
 @media (max-width: 45rem) { .side { min-height: 0; } dl { grid-template-columns: 1fr; } dd { margin-bottom: .6rem; } }
+.menu { display: none; }
+@media (max-width: 45rem) {
+  .side { padding: .75rem 1.25rem; position: sticky; top: 0; z-index: 5; max-height: 100vh; overflow-y: auto; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; } .side .brand { margin: 0; }
+  .menu:not([hidden]) { display: block; margin: 0; min-height: 2.75rem; background: none; border-color: #fff; }
+  .closed .links { display: none; } .links a, .links .link { padding: .6rem 0; }
+}

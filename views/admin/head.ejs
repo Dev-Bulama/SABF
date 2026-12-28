@@ -8,7 +8,11 @@
 <body>
 <% if (admin) { %>
 <nav class="side" aria-label="Admin">
-  <a class="brand" href="/admin"><%= site.org_name || 'SAB Foundation' %></a>
+  <div class="bar">
+    <a class="brand" href="/admin"><%= site.org_name || 'SAB Foundation' %></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="admin-links" hidden>Menu</button>
+  </div>
+  <div class="links" id="admin-links">
   <a href="/admin/messages">Messages</a>
   <a href="/admin/donations">Donations</a>
   <a href="/admin/payments">Payment settings</a>
@@ -19,6 +23,7 @@
   <a href="/admin/password">Change password</a>
   <a href="/">View website</a>
   <form method="post" action="/admin/logout"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="link">Log out</button></form>
+  </div>
 </nav>
 <% } %>
 <main>
